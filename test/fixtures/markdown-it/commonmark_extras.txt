@@ -638,6 +638,49 @@ Coverage. Various tags not interrupting blockquotes because of indentation:
 </blockquote>
 .
 
+Issue #1229. Blockquote markers allow up to three spaces relative to the container.
+.
+- > foo
+     > bar
+      > baz
+.
+<ul>
+<li>
+<blockquote>
+<p>foo
+bar
+&gt; baz</p>
+</blockquote>
+</li>
+</ul>
+.
+
+Issue #1229. An indented marker after quoted code starts a separate code block.
+.
+>     foo
+    > bar
+.
+<blockquote>
+<pre><code>foo
+</code></pre>
+</blockquote>
+<pre><code>&gt; bar
+</code></pre>
+.
+
+Issue #1229. Indented markers can be lazy continuation text in nested blockquotes.
+.
+>> foo
+    >> bar
+.
+<blockquote>
+<blockquote>
+<p>foo
+&gt;&gt; bar</p>
+</blockquote>
+</blockquote>
+.
+
 Coverage, entities with code > 10FFFF. Made this way for compatibility with commonmark.js.
 .
 &#x110000;
